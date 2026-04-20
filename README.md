@@ -4,6 +4,7 @@
 - **Họ và tên:** Phạm Minh Tuấn
 - **Mã sinh viên:** 23810310308
 
+https://drive.google.com/file/d/1Vpuyr6RPmxWyIazsVRIP62foHpldESK3/view?usp=sharing
 ##  Kết quả chạy chương trình
 ![alt text](demo13.jpg)
 ![alt text](demo14.jpg)
@@ -32,8 +33,11 @@ Nói đơn giản:
 
 State → dữ liệu tạm thời cho giao diện.
 AsyncStorage → dữ liệu cần giữ lại ngay cả khi tắt ứng dụng.
+
 ## So sánh với Context API
 
 Context API dùng để chia sẻ dữ liệu giữa nhiều component trong toàn bộ ứng dụng mà không cần truyền props qua nhiều cấp.
 
 Tuy nhiên Context API vẫn chỉ lưu dữ liệu trong bộ nhớ khi app đang chạy, nên khi tắt ứng dụng thì dữ liệu cũng mất.
+
+
