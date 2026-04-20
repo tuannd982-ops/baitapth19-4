@@ -3,7 +3,7 @@
 ## Thông tin sinh viên
 - **Họ và tên:** Phạm Minh Tuấn
 - **Mã sinh viên:** 23810310308
-
+video thực hiện :
 https://drive.google.com/file/d/1Vpuyr6RPmxWyIazsVRIP62foHpldESK3/view?usp=sharing
 ## AsyncStorage hoạt động như thế nào?
 
