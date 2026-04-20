@@ -17,13 +17,13 @@ export default function SignUpScreen() {
 
       <View style={styles.inputContainer}>
         <Text style={styles.label}>Username</Text>
-        <TextInput style={styles.input} placeholder="Afsar Hossen Shuvo" />
+        <TextInput style={styles.input} placeholder="Pham Minh Tuan" />
       </View>
 
       <View style={styles.inputContainer}>
         <Text style={styles.label}>Email</Text>
         <View style={styles.rowInput}>
-          <TextInput style={[styles.input, { flex: 1, borderBottomWidth: 0, marginBottom: 0 }]} placeholder="imshuvo97@gmail.com" keyboardType="email-address" />
+          <TextInput style={[styles.input, { flex: 1, borderBottomWidth: 0, marginBottom: 0 }]} placeholder="phamminhtuan@gmail.com" keyboardType="email-address" />
           <Ionicons name="checkmark" size={24} color={Colors.primary} />
         </View>
         <View style={styles.divider} />

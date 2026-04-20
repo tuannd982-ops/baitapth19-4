@@ -2,13 +2,28 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Colors } from '../../constants/Colors';
+import { saveUser } from '../../services/storageService';
 
 export default function SignInScreen() {
   const router = useRouter();
 
+  const handleLogin = async () => {
+    try {
+      const user = {
+        name: "Tuấn Phạm",
+        email: "student@nectar.com"
+      };
+
+      await saveUser(user);
+
+      router.replace('/(tabs)');
+    } catch (error) {
+      console.log("Login error:", error);
+    }
+  };
+
   return (
     <View style={styles.container}>
-      {/* Hình ảnh banner phía trên - require ảnh đúng đường dẫn assets */}
       <Image 
         source={require('../../assets/signin.png')}
         style={styles.topImage} 
@@ -17,7 +32,6 @@ export default function SignInScreen() {
       <View style={styles.content}>
         <Text style={styles.title}>Get your groceries{'\n'}with nectar</Text>
         
-        {/* Nhấn vào vùng này sẽ chuyển sang màn hình nhập số điện thoại (Number) */}
         <TouchableOpacity 
           style={styles.phoneInput} 
           activeOpacity={0.7}
@@ -28,29 +42,28 @@ export default function SignInScreen() {
             style={styles.flag} 
           />
           <Text style={styles.phonePrefix}>+880</Text>
-          {/* Divider giả lập thanh đứng hoặc khoảng trống nhập liệu */}
           <View style={styles.divider} />
         </TouchableOpacity>
 
         <Text style={styles.orText}>Or connect with social media</Text>
 
-        {/* Nút đăng nhập Google */}
+        {/* Google Login */}
         <TouchableOpacity 
           style={[styles.socialBtn, { backgroundColor: '#5383EC' }]}
-          onPress={() => router.push('/(auth)/login')} // Thường nút này dẫn đến trang Login bằng Email
+          onPress={handleLogin}
         >
           <Ionicons name="logo-google" size={24} color="#fff" style={styles.socialIcon} />
           <Text style={styles.socialText}>Continue with Google</Text>
         </TouchableOpacity>
 
-        {/* Nút đăng nhập Facebook */}
+        {/* Facebook */}
         <TouchableOpacity 
           style={[styles.socialBtn, { backgroundColor: '#4A66AC', marginTop: 15 }]}
-          onPress={() => {}} // Thêm xử lý Facebook nếu cần
         >
           <Ionicons name="logo-facebook" size={24} color="#fff" style={styles.socialIcon} />
           <Text style={styles.socialText}>Continue with Facebook</Text>
         </TouchableOpacity>
+
       </View>
     </View>
   );
@@ -113,7 +126,7 @@ const styles = StyleSheet.create({
     borderRadius: 15, 
     justifyContent: 'center', 
     alignItems: 'center',
-    position: 'relative' // Để icon căn tuyệt đối theo nút
+    position: 'relative'
   },
   socialIcon: { 
     position: 'absolute', 

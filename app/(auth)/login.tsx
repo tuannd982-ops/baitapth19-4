@@ -19,7 +19,7 @@ export default function LoginScreen() {
         <Text style={styles.label}>Email</Text>
         <TextInput 
           style={styles.input} 
-          placeholder="imshuvo97@gmail.com" 
+          placeholder="@gmail.com" 
           keyboardType="email-address"
         />
       </View>
